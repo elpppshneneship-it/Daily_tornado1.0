@@ -1,4 +1,5 @@
-name: Build Minecraft Mod
+
+name: Build Daily Tornado
 
 on:
   workflow_dispatch:
@@ -10,18 +11,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           java-version: '21'
-          distribution: 'temurin'
+          distribution: temurin
 
-      - name: Build with Gradle
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+
+      - name: Build mod
         run: gradle build
 
-      - name: Upload JAR
+      - name: Upload mod
         uses: actions/upload-artifact@v4
         with:
-          name: Minecraft-Mod
+          name: daily-tornado
           path: build/libs/*.jar
