@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "daily_tornado",
+  "version": "${version}",
+  "name": "Daily Tornado",
+  "description": "Каждый игровой день на игроков налетает торнадо из разных блоков.",
+  "authors": ["You"],
+  "environment": "*",
+  "entrypoints": { "main": ["com.example.dailytornado.DailyTornadoMod"] },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
